@@ -12,20 +12,12 @@ ${prefix}:sparqlQuery a owl:AnnotationProperty .
 ${prefix}:expectedAnswer a owl:AnnotationProperty .
 
 ${prefix}:CQ-Foundational-1 a ${prefix}:CompetencyQuestion ;
-    rdfs:label "Is the placeholder document a kind of object?"@en ;
+    rdfs:label "Does the spine declare a domain class?"@en ;
     ${prefix}:sparqlQuery """
-        PREFIX gufo: <http://purl.org/nemo/gufo#>
-        PREFIX ${prefix}: <${namespace}>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        ASK WHERE { ${prefix}:Document rdfs:subClassOf gufo:Object }
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        SELECT ?c WHERE {
+            ?c a owl:Class .
+            FILTER(STRSTARTS(STR(?c), "${namespace}"))
+        }
         """ ;
-    ${prefix}:expectedAnswer "True. The placeholder is a gufo:Kind that specializes gufo:Object." .
-
-${prefix}:CQ-Foundational-2 a ${prefix}:CompetencyQuestion ;
-    rdfs:label "Is the sample an event?"@en ;
-    ${prefix}:sparqlQuery """
-        PREFIX gufo: <http://purl.org/nemo/gufo#>
-        PREFIX ${prefix}: <${namespace}>
-        ASK WHERE { ${prefix}:sample a gufo:Event }
-        """ ;
-    ${prefix}:expectedAnswer "False. The sample is a document individual, and the question is the negative probe." .
+    ${prefix}:expectedAnswer "False. Generation declares no domain class." .

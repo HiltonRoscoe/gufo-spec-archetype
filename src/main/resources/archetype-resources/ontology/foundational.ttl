@@ -1,6 +1,5 @@
 @prefix ${prefix}: <${namespace}> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
-@prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
@@ -9,12 +8,14 @@
     owl:imports <http://purl.org/nemo/gufo#> ;
     dc:title "gUFO-${specName} spine"@en ;
     rdfs:comment """
-        Phase 1 spine. Reference decision, before any axiom: one placeholder class,
-        a new IRI in this namespace. gUFO is imported. No other ontology is imported.
-        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
-        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype of each class.
-        Replace this class from docs/clause-map.md. Do not paste specification text.
+        Phase 1 spine. gUFO is imported. No other ontology is imported.
+        No domain class is declared. Before the first axiom of a construct,
+        write the reference decision in this comment. Add classes from
+        docs/clause-map.md. Do not add a gufo:Kind of gufo:Object to give
+        the spine a class. Follow gufo-harness/docs/gufo-use-rules.md for
+        the gUFO stereotype of each class. Do not paste specification text.
         ${prefix}:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
     """@en .
 
 ${prefix}:specQuote a owl:AnnotationProperty ;
@@ -24,9 +25,3 @@ ${prefix}:specQuote a owl:AnnotationProperty ;
 # Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
 # This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
 cov:clauseNumber a owl:AnnotationProperty .
-
-${prefix}:Document a owl:Class , gufo:Kind ;
-    rdfs:subClassOf gufo:Object ;
-    rdfs:label "document"@en ;
-    cov:clauseNumber "1" ;
-    rdfs:comment "Placeholder kind for clause 1. Original wording. Not a quotation."@en .

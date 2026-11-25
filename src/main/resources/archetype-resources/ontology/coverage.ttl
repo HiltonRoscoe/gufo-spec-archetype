@@ -6,10 +6,4 @@
 
 <${namespace}coverage> a owl:Ontology ;
     dc:title "gUFO-${specName} clause coverage"@en ;
-    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
-
-${prefix}:Coverage-1 a cov:ClauseCoverage ;
-    cov:clauseNumber "1" ;
-    cov:status "encoded" ;
-    cov:addressedBy ${prefix}:Document ;
-    rdfs:label "1 coverage"@en .
+    rdfs:comment "One registry entry per manifest leaf. No entries yet. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
