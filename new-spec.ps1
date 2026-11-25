@@ -27,11 +27,11 @@ param(
     [ValidateSet('iso', 'w3c', 'original')]
     [string] $CopyrightPolicy,
 
-    [string] $CoverageRef = 'v0.1.0',
+    [string] $CoverageRef = '19796f63140573fccad9bebe2a8a2bc4ac0a22b3',
 
-    [string] $HarnessRef = 'v0.1.0',
+    [string] $HarnessRef = '56e542d3e188f9cc96c2591f2ba8a86360cf2f1b',
 
-    [string] $MarkupRef = 'v0.1.0'
+    [string] $MarkupRef = '9cd022461ae88ef8bef2cfca6b50bdcbe718b3d5'
 )
 
 Set-StrictMode -Version Latest
