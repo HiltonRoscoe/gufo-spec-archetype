@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archetype-descriptor name="gufo-spec"
+                      xmlns="https://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.1.0"
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:schemaLocation="https://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.1.0 https://maven.apache.org/xsd/archetype-descriptor-1.1.0.xsd">
+    <requiredProperties>
+        <requiredProperty key="prefix">
+            <defaultValue>ex</defaultValue>
+        </requiredProperty>
+        <requiredProperty key="namespace">
+            <defaultValue>https://hiltonroscoe.com/ns/gufo/example#</defaultValue>
+        </requiredProperty>
+        <requiredProperty key="specName">
+            <defaultValue>Example</defaultValue>
+        </requiredProperty>
+        <requiredProperty key="harnessVersion">
+            <defaultValue>0.1.0-SNAPSHOT</defaultValue>
+        </requiredProperty>
+        <!-- Copyright policy of the source edition: iso | w3c | original.
+             No default: choose one at generation time. Drives ci/policy.properties
+             and the generated repository's PDF guard. -->
+        <requiredProperty key="copyrightPolicy"/>
+        <!-- Git refs pinned in the generated ci/upstream.lock (tags or SHAs;
+             never branches). -->
+        <requiredProperty key="coverageRef">
+            <defaultValue>v0.1.0</defaultValue>
+        </requiredProperty>
+        <requiredProperty key="harnessRef">
+            <defaultValue>v0.1.0</defaultValue>
+        </requiredProperty>
+        <requiredProperty key="markupRef">
+            <defaultValue>v0.1.0</defaultValue>
+        </requiredProperty>
+    </requiredProperties>
+
+    <fileSets>
+        <fileSet filtered="true" packaged="false">
+            <directory></directory>
+            <includes>
+                <include>README.md</include>
+                <include>.gitignore</include>
+                <include>docs/clause-map.md</include>
+                <include>ontology/*.ttl</include>
+                <include>cq/*.ttl</include>
+            </includes>
+        </fileSet>
+        <fileSet filtered="false" packaged="false">
+            <directory></directory>
+            <includes>
+                <include>mvnw</include>
+                <include>mvnw.cmd</include>
+                <include>.mvn/**</include>
+                <include>.github/**</include>
+                <include>ci/**</include>
+                <include>references/**</include>
+                <include>skills/**</include>
+            </includes>
+            <excludes>
+                <!-- these two are Velocity-filtered in the fileSet below -->
+                <exclude>ci/upstream.lock</exclude>
+                <exclude>ci/policy.properties</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet filtered="true" packaged="false">
+            <directory></directory>
+            <includes>
+                <include>ci/upstream.lock</include>
+                <include>ci/policy.properties</include>
+            </includes>
+        </fileSet>
+        <fileSet filtered="true" packaged="true">
+            <directory>src/test/java</directory>
+            <includes>
+                <include>**/*.java</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</archetype-descriptor>

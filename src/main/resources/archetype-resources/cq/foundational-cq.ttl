@@ -1,0 +1,31 @@
+@prefix ${prefix}: <${namespace}> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Documentation catalog. The executable questions are CqSpec records in FoundationalGateTest.
+<${namespace}foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-${specName} Phase 1 competency questions"@en .
+
+${prefix}:CompetencyQuestion a owl:Class .
+${prefix}:sparqlQuery a owl:AnnotationProperty .
+${prefix}:expectedAnswer a owl:AnnotationProperty .
+
+${prefix}:CQ-Foundational-1 a ${prefix}:CompetencyQuestion ;
+    rdfs:label "Is the placeholder document a kind of object?"@en ;
+    ${prefix}:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX ${prefix}: <${namespace}>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { ${prefix}:Document rdfs:subClassOf gufo:Object }
+        """ ;
+    ${prefix}:expectedAnswer "True. The placeholder is a gufo:Kind that specializes gufo:Object." .
+
+${prefix}:CQ-Foundational-2 a ${prefix}:CompetencyQuestion ;
+    rdfs:label "Is the sample an event?"@en ;
+    ${prefix}:sparqlQuery """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX ${prefix}: <${namespace}>
+        ASK WHERE { ${prefix}:sample a gufo:Event }
+        """ ;
+    ${prefix}:expectedAnswer "False. The sample is a document individual, and the question is the negative probe." .

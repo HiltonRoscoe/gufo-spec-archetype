@@ -1,0 +1,7 @@
+# Pinned upstreams for the archetype's own gate and self-test.
+# gufo-coverage and gufo-harness are Maven-installed by CI; gufo-markup is
+# bridged as a sibling checkout (the generated repository gates against it).
+# Refs are tags or SHAs; never branches. Bumped only via cascade PRs.
+gufo-coverage=v0.1.0
+gufo-harness=v0.1.0
+gufo-markup=v0.1.0

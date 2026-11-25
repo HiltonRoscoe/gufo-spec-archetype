@@ -1,0 +1,95 @@
+name: archetype-it
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: archetype-it-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GUFO_TOKEN: ${{ secrets.GUFO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Install pinned upstreams and this archetype
+        run: |
+          set -euo pipefail
+          auth="Authorization: Basic $(printf 'x-access-token:%s' "$GUFO_TOKEN" | base64 -w0)"
+          while IFS='=' read -r name ref || [ -n "$name" ]; do
+            name=$(printf '%s' "$name" | tr -d '\r' | sed -e 's/[[:space:]]*$//')
+            ref=$(printf '%s' "$ref" | tr -d '\r' | sed -e 's/[[:space:]]*$//')
+            case "$name" in ''|'#'*) continue ;; esac
+            dir="upstream/$name"
+            git init -q "$dir"
+            git -C "$dir" -c "http.https://github.com/.extraheader=$auth" \
+              fetch -q --depth 1 "https://github.com/HiltonRoscoe/$name.git" "$ref"
+            git -C "$dir" checkout -q FETCH_HEAD
+          done < ci/upstream.lock
+          sh ./mvnw -q -B -ntp -f upstream/gufo-coverage/pom.xml -DskipTests install
+          sh ./mvnw -q -B -ntp -f upstream/gufo-harness/pom.xml -DskipTests install
+          sh ./mvnw -q -B -ntp -DskipTests install
+
+      - name: Generate a throwaway specification and gate it
+        run: |
+          set -euo pipefail
+          cov=$(grep '^gufo-coverage=' ci/upstream.lock | cut -d= -f2- | tr -d '\r')
+          har=$(grep '^gufo-harness=' ci/upstream.lock | cut -d= -f2- | tr -d '\r')
+          mkp=$(grep '^gufo-markup=' ci/upstream.lock | cut -d= -f2- | tr -d '\r')
+          sh ./mvnw -q -B -ntp archetype:generate \
+            -DinteractiveMode=false \
+            -DarchetypeGroupId=com.hiltonroscoe.gufo \
+            -DarchetypeArtifactId=gufo-spec-archetype \
+            -DarchetypeVersion=0.1.0-SNAPSHOT \
+            -DarchetypeCatalog=local \
+            -DgroupId=org.example.it \
+            -DartifactId=gufo-it \
+            -Dversion=0.1.0-SNAPSHOT \
+            -Dpackage=org.example.it \
+            -Dprefix=it \
+            -Dnamespace=https://example.org/ns/gufo/it# \
+            -DspecName=It \
+            -DharnessVersion=0.1.0-SNAPSHOT \
+            -DcopyrightPolicy=iso \
+            -DcoverageRef=$cov \
+            -DharnessRef=$har \
+            -DmarkupRef=$mkp \
+            -DoutputDirectory="$PWD/it"
+          cd it/gufo-it
+          auth="Authorization: Basic $(printf 'x-access-token:%s' "$GUFO_TOKEN" | base64 -w0)"
+          while IFS='=' read -r name ref || [ -n "$name" ]; do
+            name=$(printf '%s' "$name" | tr -d '\r' | sed -e 's/[[:space:]]*$//')
+            ref=$(printf '%s' "$ref" | tr -d '\r' | sed -e 's/[[:space:]]*$//')
+            case "$name" in ''|'#'*) continue ;; esac
+            dir="upstream/$name"
+            git init -q "$dir"
+            git -C "$dir" -c "http.https://github.com/.extraheader=$auth" \
+              fetch -q --depth 1 "https://github.com/HiltonRoscoe/$name.git" "$ref"
+            git -C "$dir" checkout -q FETCH_HEAD
+            if [ "$name" != "gufo-coverage" ] && [ "$name" != "gufo-harness" ]; then
+              ln -sfn "$PWD/$dir" "$PWD/../$name"
+            fi
+          done < ci/upstream.lock
+          sh ./mvnw -q -B -ntp -f upstream/gufo-coverage/pom.xml -DskipTests install
+          sh ./mvnw -q -B -ntp -f upstream/gufo-harness/pom.xml -DskipTests install
+          sh ./mvnw -B -ntp test
+
+      - name: Lint the generated workflows (actionlint)
+        run: |
+          set -euo pipefail
+          bash <(curl -sSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+          ./actionlint -shellcheck= it/gufo-it/.github/workflows/*.yml

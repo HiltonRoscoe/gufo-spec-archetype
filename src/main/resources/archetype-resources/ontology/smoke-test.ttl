@@ -1,0 +1,17 @@
+@prefix ${prefix}: <${namespace}> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<${namespace}> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-${specName} smoke test"@en ;
+    rdfs:comment "Phase 0. One class, loaded alone. Do not load this file with the foundational module."@en .
+
+# Reference decision, before the axiom. This class is a new IRI.
+# The module imports gUFO only. It does not subclass a class from another specification.
+${prefix}:Document a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "document"@en ;
+    rdfs:comment "This placeholder is a Kind of gufo:Object. Follow gufo-harness/docs/gufo-use-rules.md for every later class. Replace it with the spine of ${specName}."@en .
