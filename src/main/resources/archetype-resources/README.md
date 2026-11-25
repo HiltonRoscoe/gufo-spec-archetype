@@ -6,7 +6,7 @@ The gate is `com.hiltonroscoe.gufo:gufo-harness`. This repository does not vendo
 
 ## Edition
 
-Name the edition here, and every corrigendum, erratum, and recommendation that is in force. Put the pinned copy in `references/`. PDF editions add a dependency on `com.hiltonroscoe.gufo:gufo-harness-pdf`. HTML and XML editions add `com.hiltonroscoe.gufo:gufo-harness-html`.
+Name the edition here, and every corrigendum, erratum, and recommendation that is in force. Put the pinned copy in `references/`. The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file there and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. Those two files are absent until the first edition is pinned. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
 
 ## Gate
 
@@ -14,7 +14,7 @@ Name the edition here, and every corrigendum, erratum, and recommendation that i
 .\ci\gate.ps1
 ```
 
-The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, competency questions, and a coverage entry for every leaf. A phase passes only when all of them pass.
+The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the question list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. The sibling checkout `../gufo-markup` supplies the markup import.
 
 Definitions in the Turtle are original wording. `${prefix}:specQuote` is declared and unused.
 
@@ -24,11 +24,13 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 
 ```
 references/                    pinned edition (PDF files are gitignored)
-ontology/foundational.ttl      Phase 1 spine. Imports gUFO. No domain class yet
+ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class yet
 ontology/foundational-abox.ttl Phase 1 examples. Empty until the first class
 ontology/clauses.ttl           leaf manifest, empty until the clause map
 ontology/coverage.ttl          one Coverage- entry per leaf, none yet
-cq/                            competency-question catalogs
+ontology/extracted-manifest.txt  re-extraction of references/, absent until an edition is pinned
+ontology/provisions.tsv        requirement rows from that extraction
+cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class
 tests are under src/test/java
 skills/ontology-inconsistency-triage/

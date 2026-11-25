@@ -1,6 +1,6 @@
 # gUFO specification archetype
 
-Starting point for a new gUFO specification ontology. The generated repository depends on `com.hiltonroscoe.gufo:gufo-harness` and contains the directory contract and a spine that passes the gate with no domain class. Domain modules are written after generation.
+Starting point for a new gUFO specification ontology. The generated repository depends on `com.hiltonroscoe.gufo:gufo-harness` and contains the directory contract and a spine that passes the gate with no domain class. The spine imports gUFO and markup. The generated catalog, `cq/foundational-cq.ttl`, is the question list the gate runs. A negative entailment does not pass. HTML, XML, and text pinned in `references/` are re-extracted, and the committed manifest and provisions table must match. Domain modules are written after generation.
 
 Install the coverage vocabulary and the harness first, from the sibling directories:
 
@@ -18,7 +18,7 @@ Generate a repository:
 
 The script installs this archetype if needed and writes the new repository as a sibling directory. `-Namespace` defaults to `https://hiltonroscoe.com/ns/gufo/<name>#`. `-Package` defaults to the group id plus the artifact id with the leading `gufo-` and dashes removed.
 
-The generated gate uses the packaged gUFO 1.0.0 and the gUFO shapes. It does not copy `Gate.java`. Manifest and registry terms are `https://hiltonroscoe.com/ns/gufo/coverage#`. The spine declares `cov:clauseNumber` and does not import that ontology. PDF extraction and HTML extraction are optional harness modules, added when the edition needs them.
+The generated gate uses the packaged gUFO 1.0.0 and the gUFO shapes. It does not copy `Gate.java`. Manifest and registry terms are `https://hiltonroscoe.com/ns/gufo/coverage#`. The spine declares `cov:clauseNumber` and does not import that ontology. The generated test depends on `gufo-harness-html` and re-extracts the pinned edition. PDF extraction stays an optional module, added when the edition is a PDF.
 
 Existing specification repositories keep their own gate copies until they are migrated. Migration steps are in the `gufo-harness` README.
 
