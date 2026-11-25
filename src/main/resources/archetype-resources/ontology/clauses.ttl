@@ -6,12 +6,4 @@
 
 <${namespace}clauses> a owl:Ontology ;
     dc:title "gUFO-${specName} clause manifest"@en ;
-    rdfs:comment "Leaf-clause enumeration. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
-
-${prefix}:Clause-1 a cov:Clause ;
-    cov:clauseNumber "1" ;
-    cov:clauseTitle "Placeholder"@en ;
-    cov:isNormative true ;
-    cov:owningPhase "P1" ;
-    cov:isLeaf true ;
-    rdfs:label "1 Placeholder"@en .
+    rdfs:comment "Leaf-clause enumeration. Numbers and headings only. No leaves yet. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .

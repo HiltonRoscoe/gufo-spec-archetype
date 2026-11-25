@@ -13,10 +13,11 @@ import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Phase 1. The executable questions are the CqSpec records below.
+ * Phase 1. The spine declares no domain class.
  * The catalog is cq/foundational-cq.ttl.
  */
 class FoundationalGateTest {
@@ -31,21 +32,27 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/foundational-abox.ttl"));
         assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", files));
 
+        for (var relative : List.of(
+                "ontology/foundational.ttl",
+                "ontology/foundational-abox.ttl",
+                "ontology/clauses.ttl",
+                "ontology/coverage.ttl",
+                "cq/foundational-cq.ttl")) {
+            var text = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
+            assertFalse(text.contains("${prefix}:Document"), relative);
+        }
+        assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
+
         var catalog = Files.readString(ROOT.resolve("cq/foundational-cq.ttl"), StandardCharsets.UTF_8);
-        var cqs = List.of(
-                new CqSpec("kind-of-object", """
-                        PREFIX gufo: <http://purl.org/nemo/gufo#>
-                        PREFIX ${prefix}: <${namespace}>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { ${prefix}:Document rdfs:subClassOf gufo:Object }
-                        """, 1),
-                new CqSpec("sample-is-not-an-event", """
-                        PREFIX gufo: <http://purl.org/nemo/gufo#>
-                        PREFIX ${prefix}: <${namespace}>
-                        ASK WHERE { ${prefix}:sample a gufo:Event }
-                        """, 0));
-        assertTrue(catalog.contains("${prefix}:Document rdfs:subClassOf gufo:Object"));
-        assertTrue(catalog.contains("${prefix}:sample a gufo:Event"));
+        var query = """
+                PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                SELECT ?c WHERE {
+                    ?c a owl:Class .
+                    FILTER(STRSTARTS(STR(?c), "${namespace}"))
+                }
+                """;
+        assertTrue(catalog.contains("FILTER(STRSTARTS(STR(?c), \"${namespace}\"))"));
+        var cqs = List.of(new CqSpec("no-domain-class", query, 0));
 
         var coverage = new CoverageSpec(
                 ROOT.resolve("ontology/clauses.ttl"),

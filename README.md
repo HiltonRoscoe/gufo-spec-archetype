@@ -1,6 +1,6 @@
 # gUFO specification archetype
 
-Starting point for a new gUFO specification ontology. The generated repository depends on `com.hiltonroscoe.gufo:gufo-harness` and contains the directory contract, a passing smoke test, and a one-leaf spine. Domain modules are written after generation.
+Starting point for a new gUFO specification ontology. The generated repository depends on `com.hiltonroscoe.gufo:gufo-harness` and contains the directory contract and a spine that passes the gate with no domain class. Domain modules are written after generation.
 
 Install the coverage vocabulary and the harness first, from the sibling directories:
 

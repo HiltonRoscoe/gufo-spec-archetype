@@ -24,18 +24,17 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 
 ```
 references/                    pinned edition (PDF files are gitignored)
-ontology/smoke-test.ttl        Phase 0, loaded alone
-ontology/foundational.ttl      Phase 1 spine
-ontology/foundational-abox.ttl Phase 1 examples, including one negative probe
-ontology/clauses.ttl           leaf manifest
-ontology/coverage.ttl          one Coverage- entry per leaf
+ontology/foundational.ttl      Phase 1 spine. Imports gUFO. No domain class yet
+ontology/foundational-abox.ttl Phase 1 examples. Empty until the first class
+ontology/clauses.ttl           leaf manifest, empty until the clause map
+ontology/coverage.ttl          one Coverage- entry per leaf, none yet
 cq/                            competency-question catalogs
-docs/clause-map.md             clause to phase map, written before further classes
+docs/clause-map.md             clause to phase map, written before any class
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1
 ```
 
-Write the clause map before adding a class. For each construct that also exists in another ontology, record import, subclass, alignment, citation, or a shared third ontology in the module comment before the axiom. Modules of this specification import one another. Do not add classes to another specification's namespace.
+Write the clause map before adding a class. Generation declares no domain class. Do not fill the empty spine with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, record import, subclass, alignment, citation, or a shared third ontology in the module comment before the axiom. Modules of this specification import one another. Do not add classes to another specification's namespace.
 
 Each later phase is one module, one A-box, one catalog, and one gate test. A normative production is encoded, or recorded with a rationale that names an expressivity limit.

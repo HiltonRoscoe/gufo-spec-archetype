@@ -2,7 +2,7 @@
 
 ${specName}. Replace this heading with the edition, and name every corrigendum, erratum, and recommendation that is in force.
 
-Pinned copies belong in `references/`. Write the clause map before adding classes beyond the placeholder.
+Pinned copies belong in `references/`. Write the clause map before adding a class. Generation declares no domain class.
 
 ## How this ontology refers to others
 
@@ -11,16 +11,14 @@ Decide one row of the reference table for each construct before the first axiom 
 | Construct | Relation | Where it is written |
 |---|---|---|
 | gUFO | Import | Every core module |
-| Placeholder document | New IRI in this namespace | `ontology/foundational.ttl` |
 
-How a class uses gUFO is recorded in `gufo-harness/docs/gufo-use-rules.md`.
+How a class uses gUFO is recorded in `gufo-harness/docs/gufo-use-rules.md`. Do not add a `gufo:Kind` of `gufo:Object` so the spine has a class.
 
 ## Phases
 
 | Phase | Module | Leaves |
 |---|---|---|
-| P0 | `ontology/smoke-test.ttl` | Gate smoke. Not a spec clause. |
-| P1 | `ontology/foundational.ttl` | 1, the placeholder leaf. Replace this row. |
+| P1 | `ontology/foundational.ttl` | None yet. Add a row per leaf before its class. |
 
 The leaf enumeration is `ontology/clauses.ttl`. Coverage is `ontology/coverage.ttl`. One entry per leaf. Predicates are the `cov` vocabulary at `https://hiltonroscoe.com/ns/gufo/coverage#`. Individuals stay in this namespace, and coverage local names use `Coverage-`.
 
