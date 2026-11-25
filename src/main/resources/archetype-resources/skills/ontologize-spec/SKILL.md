@@ -70,16 +70,20 @@ Compare editions as follows. The cited edition is the bibliographic entry in the
 
 ### Tests
 
-**T1. Named shared model.** The document is one of the four owners below, and no ontology of that same edition already exists. The row is shared model. The clause map names the owner IRI before any class of the dependent spec. The dependent `owl:imports` that IRI and does not declare those classes again. It does not assert an individual whose type is declared only in that owner.
+**T1. Named shared model.** The document is one of the four owners below. The clause map names the owner IRI before any class of the dependent spec.
 
-| Owner | IRI |
-|---|---|
-| Grove and property set | `https://hiltonroscoe.com/ns/gufo/grove#` |
-| XDM | `https://hiltonroscoe.com/ns/gufo/xdm#` |
-| Functions and operators | `https://hiltonroscoe.com/ns/gufo/xpath-functions#` |
-| Serialization | `https://hiltonroscoe.com/ns/gufo/serialization#` |
+| Owner | IRI | Repository |
+|---|---|---|
+| Grove and property set | `https://hiltonroscoe.com/ns/gufo/grove#` | `HiltonRoscoe/gufo-grove` |
+| XDM | `https://hiltonroscoe.com/ns/gufo/xdm#` | none |
+| Functions and operators | `https://hiltonroscoe.com/ns/gufo/xpath-functions#` | none |
+| Serialization | `https://hiltonroscoe.com/ns/gufo/serialization#` | none |
 
 This list is closed. Do not add XPath 3.1, XML Schema, or the infoset to it. Do not satisfy the XDM row by importing `https://hiltonroscoe.com/ns/gufo/xpath10#`.
+
+**The repository exists.** The row is shared model. The dependent `owl:imports` the owner IRI and does not declare those classes again in the specification namespace. Grove is this row. The spine in `gufo-grove/ontology/foundational.ttl` is the ontology `https://hiltonroscoe.com/ns/gufo/grove#`. HyTime and DSSSL `owl:imports` that IRI and use the grove classes. They do not re-axiomatize those classes in the HyTime or DSSSL namespace. A later grove module, such as `https://hiltonroscoe.com/ns/gufo/grove#dsssl-sgml-grove-plan`, imports that same IRI. Its classes stay in the grove namespace. `sgml:GrovePlan` and `sgml:GroveNode` remain the Cor.2 K.2.5.2 DTD-properties tree in the SGML ontology. The grove ontology does not reuse them.
+
+**No repository.** The owner is still this row, and the module does not `owl:imports` the IRI. The leaves that would use those classes are `recorded`, with a rationale that names the missing owner. The module does not declare those classes in the specification namespace and does not assert individuals of them. XDM is the remaining example. The function library and serialization follow that example until a repository exists.
 
 **T2. Cited edition is not the modeled edition.** An ontology exists, and the edition test above fails. This includes an ontology of edition A when the subject incorporates edition B of the same standard. The row is citation, not an import and not a subclass. The spine does not `owl:imports` that ontology. If the subject also has a construct of the same idea, state `markup:alignsWith` in an alignment module. That triple is not an import and not a subclass. Write both edition strings, in the shape of `gufo-dsssl/ontology/references.ttl`: a referenced-publication individual, `citedEdition` on that individual, `modeledBy` pointing at the ontology document, and `modeledEdition` on the ontology document. Declare those three properties in the specification namespace. Do not add `markup:modeledBy`. Do not import DSSSL in order to reuse `dsssl:modeledBy`. `xpath:modeledBy` in gufo-xpath1.0 is the same citation when the pointer sits on a class; a new spec uses the DSSSL shape because it carries both strings.
 
@@ -92,7 +96,7 @@ Two patterns already axiomatized, and no others:
 
 **T4. Citation.** Either no ontology exists and T1 did not match, or the subject names the document and has no construct that is the same idea as a class of that document. The second arm applies even when an ontology of the cited edition exists. Naming a standard is not, by itself, a construct of the same idea. The row is citation. An individual of `markup:ReferencedPublication`. No classes for that document are declared in the specification namespace. Do not import an ontology of a different edition under the cited document's name. `markup:amends` is only for a corrigendum or an erratum of the same publication. `sgml:amends` is a subproperty of `markup:amends`. Do not use either for a citation of a different standard. DSSSL uses `dsssl:cites` for that.
 
-**T5. The subject has a construct that is the same idea as a class of the other ontology, and the editions match or T3 matched.** Different standards reach this test when the edition test did not fail. If the document is a named shared model, the owner IRI is the IRI in the T1 table. Choose one of the three construct rows. Before the axiom, write one sentence: either "no owner axiom is false of this class" or "this owner axiom is false: <the axiom>".
+**T5. The subject has a construct that is the same idea as a class of the other ontology, and the editions match or T3 matched.** Different standards reach this test when the edition test did not fail. A named shared model already matched T1, so this test does not decide it. For any other document, choose one of the three construct rows. Before the axiom, write one sentence: either "no owner axiom is false of this class" or "this owner axiom is false: <the axiom>".
 
 | Row | The sentence | Write | Gate check |
 |---|---|---|---|
@@ -107,9 +111,9 @@ If you cannot name a false owner axiom, the row is same construct or narrowing. 
 - **XML and SGML.** XML rejects constraints SGML imposes (omitted tags, the SGML declaration, CONCUR, rank). `xml1:Element` is not a subclass of `sgml:Element`. `xml1:Document` is not a subclass of `sgml:SGMLDocument`. The core does not import `https://hiltonroscoe.com/ns/gufo/sgml#`. The alignment module states `markup:alignsWith` from each XML class to the SGML class of the same idea. Element, attribute, document, parse, content model, entity, notation, declaration, document type, DTD, and conformance stay in the XML namespace and in the SGML namespace. An XML document is not an SGML document.
 - **Namespaces and XML.** Appendix D says the grammar is aligned with every XML 1.0 edition. That is T3. The core imports `https://hiltonroscoe.com/ns/gufo/xml#`. `xmlns:NamespaceWellFormedDocument` and `xmlns:NamespaceWellFormedElement` are subkinds of the XML classes. `xmlns:NamespaceConstraint` is disjoint with `xml1:WellFormednessConstraint`. `xmlns:ExpandedName` is not a subclass of `xml1:ElementType`.
 - **XPath 1.0 and XML, and XPath 1.0 and Namespaces.** T2, as written under that test. The core imports gUFO and markup only. Expanded names are a new IRI. `xpath:modeledBy` points at `https://hiltonroscoe.com/ns/gufo/xmlns#` because the cited Namespaces recommendation is 14 January 1999 and gUFO-XMLNS models the Third Edition of 8 December 2009. The data model is owned by this ontology. It is not XDM.
-- **HyTime and SGML.** HyTime (ISO/IEC 10744:1997) is an SGML application. Import `https://hiltonroscoe.com/ns/gufo/sgml#normative-social`. `hytime:HyTimeDocument` is a subclass of `sgml:DocumentInstance`. `hytime:ElementForm` is a `gufo:Type` that categorizes `sgml:ElementType`. Hyperlink forms are not `sgml:LinkProcess`. The grove is T1, owner `https://hiltonroscoe.com/ns/gufo/grove#`. `sgml:GrovePlan` is only the Cor.2 K.2.5.2 DTD-properties tree.
-- **DSSSL, SGML, and HyTime.** DSSSL processes an SGML document and imports `https://hiltonroscoe.com/ns/gufo/sgml#normative-social` for that document. It cites the 1986 text. HyTime is T2, 1992 cited and 1997 modeled, not an import. `dsssl:FlowObject` is disjoint with `sgml:Element`. The grove is the same T1 owner. Do not assert an individual whose type is declared only in the grove ontology.
-- **XSLT and a query.** Run this procedure. Do not stop at "a stylesheet is an XML document." The inputs and outputs are the XDM owner. A template, a function declaration, and a query are classes in the language namespace. Each is related to the XML element that spells it by `markup:alignsWith`. None of them is a subclass of `xml1:Element`. An XDM node is not a subclass of `xml1:Element` and not a subclass of `xpath:ElementNode`.
+- **HyTime and SGML.** HyTime (ISO/IEC 10744:1997) is an SGML application. Import `https://hiltonroscoe.com/ns/gufo/sgml#normative-social`. `hytime:HyTimeDocument` is a subclass of `sgml:DocumentInstance`. `hytime:ElementForm` is a `gufo:Type` that categorizes `sgml:ElementType`. Hyperlink forms are not `sgml:LinkProcess`. The grove repository exists, so the grove is the shared-model row: `owl:imports` `https://hiltonroscoe.com/ns/gufo/grove#`. Do not re-axiomatize grove classes in the HyTime namespace. `sgml:GrovePlan` is only the Cor.2 K.2.5.2 DTD-properties tree.
+- **DSSSL, SGML, and HyTime.** DSSSL processes an SGML document and imports `https://hiltonroscoe.com/ns/gufo/sgml#normative-social` for that document. It cites the 1986 text. HyTime is T2, 1992 cited and 1997 modeled, not an import. `dsssl:FlowObject` is disjoint with `sgml:Element`. The grove is the same shared model: `owl:imports` `https://hiltonroscoe.com/ns/gufo/grove#`. Do not re-axiomatize grove classes in the DSSSL namespace.
+- **XSLT and a query.** Run this procedure. Do not stop at "a stylesheet is an XML document." The inputs and outputs are the XDM owner. That repository does not exist, so those leaves are `recorded` and the module does not `owl:imports` `https://hiltonroscoe.com/ns/gufo/xdm#`. Do not declare XDM classes in the language namespace. A template, a function declaration, and a query are classes in the language namespace. Each is related to the XML element that spells it by `markup:alignsWith`. None of them is a subclass of `xml1:Element`. An XDM node is not a subclass of `xml1:Element` and not a subclass of `xpath:ElementNode`.
 - **A corrigendum of the subject spec.** Same ontology, new coverage leaves, a corrigendum individual that `markup:amends` the standard individual. A new edition that falsifies existing axioms is a new ontology version.
 
 ## XQuery 3.1 decision trace
@@ -124,19 +128,16 @@ The spine `owl:imports` these IRIs, in this order, and no others:
 
 1. `http://purl.org/nemo/gufo#`
 2. `https://hiltonroscoe.com/ns/gufo/markup#`
-3. `https://hiltonroscoe.com/ns/gufo/xdm#`
-4. `https://hiltonroscoe.com/ns/gufo/xpath-functions#`
-5. `https://hiltonroscoe.com/ns/gufo/serialization#`
 
-Do not import `https://hiltonroscoe.com/ns/gufo/xml#`, `https://hiltonroscoe.com/ns/gufo/xmlns#`, `https://hiltonroscoe.com/ns/gufo/xpath10#`, `https://hiltonroscoe.com/ns/gufo/sgml#`, a schema ontology, or an XPath 3.1 ontology.
+XDM, the function library, and serialization have no repository. The spine does not `owl:imports` those IRIs. XDM is the example: the leaves are `recorded`, the rationale names `https://hiltonroscoe.com/ns/gufo/xdm#`, and the module does not declare node, item, sequence, or atomic-value classes in the XQuery namespace. The function library and serialization follow that example. Do not import `https://hiltonroscoe.com/ns/gufo/xml#`, `https://hiltonroscoe.com/ns/gufo/xmlns#`, `https://hiltonroscoe.com/ns/gufo/xpath10#`, `https://hiltonroscoe.com/ns/gufo/sgml#`, a schema ontology, or an XPath 3.1 ontology.
 
 ### Rows
 
 | Document | Cited edition | Ontology and modeled edition | Test and row |
 |---|---|---|---|
-| XDM 3.1, 21 March 2017 | the recommendation of that date | none yet; owner `https://hiltonroscoe.com/ns/gufo/xdm#` | T1. Import that IRI. Do not declare node, item, sequence, or atomic-value classes in the XQuery namespace. Do not assert an individual whose type is declared only there |
-| Functions and Operators 3.1, 21 March 2017 | the recommendation of that date | none yet; owner `https://hiltonroscoe.com/ns/gufo/xpath-functions#` | T1. Import that IRI. Built-in functions stay in that owner |
-| Serialization 3.1, 21 March 2017 | the recommendation of that date | none yet; owner `https://hiltonroscoe.com/ns/gufo/serialization#` | T1. Import that IRI. Serialization parameters stay in that owner |
+| XDM 3.1, 21 March 2017 | the recommendation of that date | no repository; owner `https://hiltonroscoe.com/ns/gufo/xdm#` | T1, no repository. Record the leaves. The rationale names that IRI. Do not `owl:imports` it. Do not declare node, item, sequence, or atomic-value classes in the XQuery namespace. Do not assert individuals of those classes |
+| Functions and Operators 3.1, 21 March 2017 | the recommendation of that date | no repository; owner `https://hiltonroscoe.com/ns/gufo/xpath-functions#` | T1, no repository, the XDM example. Record the leaves. Do not `owl:imports` that IRI. Built-in functions stay with that owner |
+| Serialization 3.1, 21 March 2017 | the recommendation of that date | no repository; owner `https://hiltonroscoe.com/ns/gufo/serialization#` | T1, no repository, the XDM example. Record the leaves. Do not `owl:imports` that IRI. Serialization parameters stay with that owner |
 | XML 1.0 and XML 1.1 | E.1: XML 1.0 no earlier than the Third Edition, edition implementation-defined, or XML 1.1. A.2: the pair with Namespaces is implementation-defined | `https://hiltonroscoe.com/ns/gufo/xml#` models XML 1.0 Fifth Edition, 26 November 2008 | T2. Citation. `citedEdition` is "XML 1.0 no earlier than the Third Edition, edition implementation-defined, or XML 1.1". `modeledEdition` is "XML 1.0 Fifth Edition, 26 November 2008". Not an import. Not a subclass. T3 does not apply: the recommendation does not say Fifth Edition axioms hold for XML 1.1 |
 | Namespaces | E.1: the undated Namespaces in XML recommendation, or Namespaces in XML 1.1. A.2 makes the pair implementation-defined | `https://hiltonroscoe.com/ns/gufo/xmlns#` models Namespaces in XML 1.0 Third Edition, 8 December 2009 | T2. Citation. `citedEdition` is "Namespaces in XML, or Namespaces in XML 1.1; the pair with XML 1.0 or XML 1.1 is implementation-defined". `modeledEdition` is "Namespaces in XML 1.0 Third Edition, 8 December 2009". Not an import. Not a subclass |
 | XPath 3.1, 21 March 2017 | introduction: XQuery 3.1 is an extension of XPath 3.1. E.2 dates that recommendation 21 March 2017 | no ontology models XPath 3.1 | T4. Citation. Not T1. Do not open `https://hiltonroscoe.com/ns/gufo/xpath31#` as an import of this list |
@@ -150,7 +151,7 @@ Do not import `https://hiltonroscoe.com/ns/gufo/xml#`, `https://hiltonroscoe.com
 
 `xquery:Query` and `xquery:FunctionDeclaration` are classes in `https://hiltonroscoe.com/ns/gufo/xquery#`. Each uses `markup:alignsWith` with object `xml1:Element`, the element that spells it. An XSLT template class uses the same property with the same object. The XQuery spine does not import an XSLT ontology; the template row is the row an XSLT ontology writes. None of these classes is `rdfs:subClassOf xml1:Element`.
 
-No XDM node is `rdfs:subClassOf xml1:Element`. No XDM node is `rdfs:subClassOf xpath:ElementNode`. Do not subclass `xpath:Node`, `xpath:NodeSet`, or `xpath:ElementNode`. A direct element constructor builds an XDM node. That node is the XDM owner's class. It is not `xml1:Element`.
+No XDM node is `rdfs:subClassOf xml1:Element`. No XDM node is `rdfs:subClassOf xpath:ElementNode`. Do not subclass `xpath:Node`, `xpath:NodeSet`, or `xpath:ElementNode`. A direct element constructor builds an XDM node. That node is the XDM owner's class. The XQuery module does not declare it while `https://hiltonroscoe.com/ns/gufo/xdm#` has no repository. It is not `xml1:Element`.
 
 ## Build
 
@@ -183,7 +184,7 @@ If the negative question fails, the relation is wrong. Change the row. Do not de
 Stop before axiomatizing when:
 
 - A parent axiom may be false in the new spec and the chosen row is import, subclass, or alignment.
-- A named shared model (grove, XDM, the function library, serialization) is about to be re-axiomatized in the spec under construction.
+- A named shared model is about to be re-axiomatized in the specification namespace. Grove is imported from `https://hiltonroscoe.com/ns/gufo/grove#`. XDM, the function library, and serialization are recorded while they have no repository.
 - The only way to finish a clause is to paste specification text.
 - A normative production would be closed by a boilerplate "recorded" rationale.
 
@@ -201,3 +202,4 @@ Stop before axiomatizing when:
 | "HyTime links are clause 12 links" | HyTime links are architectural forms over SGML element types |
 | "The XSLT template is the XML element" | The element is the syntax token. The template is the XSLT construct. `markup:alignsWith` |
 | "I'll deepen SGML until HyTime is easy" | Import the SGML module HyTime already imports. Architectural forms and the grove stay out of the SGML ontology. Cor.2 notation attribute lists are already encoded there |
+| "The grove ontology is missing, so record the leaves and do not import it" | The repository exists. Import `https://hiltonroscoe.com/ns/gufo/grove#`. Do not re-axiomatize grove classes in the specification namespace. XDM still has no repository: record those leaves and do not import `https://hiltonroscoe.com/ns/gufo/xdm#` |
