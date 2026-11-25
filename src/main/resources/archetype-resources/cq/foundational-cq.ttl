@@ -1,23 +1,31 @@
 @prefix ${prefix}: <${namespace}> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-# Documentation catalog. The executable questions are CqSpec records in FoundationalGateTest.
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
 <${namespace}foundational-cq> a owl:Ontology ;
-    dc:title "gUFO-${specName} Phase 1 competency questions"@en .
+    dc:title "gUFO-${specName} Phase 1 competency questions"@en ;
+    rdfs:comment "Phase 1 asks only that the spine imports gUFO and markup. The absence of a domain class is a check of this module, not an open-world question. A later negative is an inconsistency probe or an asserted owl:disjointWith."@en .
 
-${prefix}:CompetencyQuestion a owl:Class .
-${prefix}:sparqlQuery a owl:AnnotationProperty .
-${prefix}:expectedAnswer a owl:AnnotationProperty .
-
-${prefix}:CQ-Foundational-1 a ${prefix}:CompetencyQuestion ;
-    rdfs:label "Does the spine declare a domain class?"@en ;
-    ${prefix}:sparqlQuery """
+<${namespace}cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
         PREFIX owl: <http://www.w3.org/2002/07/owl#>
-        SELECT ?c WHERE {
-            ?c a owl:Class .
-            FILTER(STRSTARTS(STR(?c), "${namespace}"))
-        }
-        """ ;
-    ${prefix}:expectedAnswer "False. Generation declares no domain class." .
+        ASK { <${namespace}> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<${namespace}cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <${namespace}> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .

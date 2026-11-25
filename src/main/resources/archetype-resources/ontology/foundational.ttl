@@ -5,15 +5,17 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <${namespace}> a owl:Ontology ;
-    owl:imports <http://purl.org/nemo/gufo#> ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO-${specName} spine"@en ;
     rdfs:comment """
-        Phase 1 spine. gUFO is imported. No other ontology is imported.
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
         No domain class is declared. Before the first axiom of a construct,
         write the reference decision in this comment. Add classes from
         docs/clause-map.md. Do not add a gufo:Kind of gufo:Object to give
         the spine a class. Follow gufo-harness/docs/gufo-use-rules.md for
         the gUFO stereotype of each class. Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
         ${prefix}:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
     """@en .

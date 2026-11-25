@@ -101,8 +101,8 @@ Two patterns already axiomatized, and no others:
 | Row | The sentence | Write | Gate check |
 |---|---|---|---|
 | Same construct | No owner axiom is false, and the dependent does not need a new class | `owl:imports` the owner and use its IRI. Add axioms only when they do not contradict the import | Import closure stays coherent |
-| Narrowing, same kind | No owner axiom is false, and every instance of the new class is an instance of the owner class | `rdfs:subClassOf` or `owl:equivalentClass`, plus the extra axioms. Write the owner axioms that remain true | A negative competency question: a feature the parent allows and the child forbids is not inferred |
-| Related, different identity | The sentence names an owner axiom that is false of the new class | A new IRI in the specification namespace. `markup:alignsWith` in a separate alignment module. Not a subclass | The forbidden parent feature is not inferred |
+| Narrowing, same kind | No owner axiom is false, and every instance of the new class is an instance of the owner class | `rdfs:subClassOf` or `owl:equivalentClass`, plus the extra axioms. Write the owner axioms that remain true | A catalog negative whose `cq:form` is `disjoint` or `inconsistency`: the feature the parent allows and the child forbids is asserted `owl:disjointWith`, or asserting it makes the reasoner fail |
+| Related, different identity | The sentence names an owner axiom that is false of the new class | A new IRI in the specification namespace. `markup:alignsWith` in a separate alignment module. Not a subclass | A catalog negative whose `cq:form` is `disjoint` or `inconsistency` for the forbidden subclass. An ASK that is false only because the triple was not asserted does not pass |
 
 If you cannot name a false owner axiom, the row is same construct or narrowing. Do not open a new class in order to avoid the import. An alignment module is the only module that states `markup:alignsWith`. It does not turn a T2 citation into an import: when T2 matched, the spine does not `owl:imports` the other ontology, and the alignment triple uses `markup:alignsWith` without that import.
 
@@ -155,7 +155,7 @@ No XDM node is `rdfs:subClassOf xml1:Element`. No XDM node is `rdfs:subClassOf x
 
 ## Build
 
-Reuse the gufo-harness gate: OWL 2 DL profile, HermiT consistency and coherence (no unsatisfiable named class), gUFO SHACL, competency questions with expected answers, and a coverage entry for every leaf. Add SHACL when the constraint is an order or a tree that OWL 2 DL cannot state. If neither OWL nor SHACL can state it, record that with a rationale. Do not encode it as a comment and call the clause covered.
+Reuse the gufo-harness gate: OWL 2 DL profile, HermiT consistency and coherence (no unsatisfiable named class), gUFO SHACL, the competency catalog, and a coverage entry for every leaf. The catalog is the Turtle file. Each question is `https://hiltonroscoe.com/ns/gufo/cq#Question` with `cq:form` `entailment`, `inconsistency`, or `disjoint`. A negative entailment, including an expected count of 0, fails. A negative is an inconsistency probe or an asserted `owl:disjointWith`. Add SHACL when the constraint is an order or a tree that OWL 2 DL cannot state. If neither OWL nor SHACL can state it, record that with a rationale that names the expressivity limit. A requirement sentence is not closed by a boilerplate rationale. Do not encode it as a comment and call the clause covered.
 
 Coverage status is one of `encoded` (a `clauseNumber` annotation on the term), `term-encoded`, `shacl-encoded`, `regex-encoded`, `recorded` plus a rationale, or `not-applicable` for a numeric limit. A production that sits on a non-leaf parent still needs an encoded term or its own leaf. A generic "recorded elsewhere" rationale on a normative production is not coverage.
 
@@ -163,7 +163,7 @@ Phases, in order:
 
 1. **Smoke.** The gate is green on an ontology that imports gUFO and the prerequisites chosen above.
 2. **Spine.** One gUFO category per top concept. Settle type/token before axioms. Use a powertype where a schema declares types and instances hold tokens: `gufo:categorizes`, OWL punning, both facets asserted on each specific type (HermiT does not infer one facet from the other). Use a class enumeration for a closed keyword set. Element, attribute, document, and parse are classes of this specification even when another specification has a class of the same name.
-3. **Clause modules.** One module per phase in the clause map. Each module imports what it uses. Each module has a small example A-box that makes its questions non-vacuous, including one negative probe.
+3. **Clause modules.** One module per phase in the clause map. Each module imports what it uses. Each module has a small example A-box that makes its questions non-vacuous, including one negative whose `cq:form` is `inconsistency` or `disjoint`. Re-extract the pinned edition when the clause map gains a leaf, and commit the matching manifest and provisions table.
 4. **Integration.** Reason over the full import closure, prerequisites included. Run the gate check in the reference table for every decision. Publication check: no verbatim spec text in the committed files.
 
 Give the spec its own namespace and prefix. Modules of that spec import one another. Do not add another spec's classes to `https://hiltonroscoe.com/ns/gufo/sgml#`.
