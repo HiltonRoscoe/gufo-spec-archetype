@@ -1,0 +1,6 @@
+{
+  "title": "${specName}",
+  "modules": {
+    "foundational": "foundational.ttl"
+  }
+}
