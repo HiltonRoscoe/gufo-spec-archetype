@@ -59,6 +59,7 @@
                 <!-- these two are Velocity-filtered in the fileSet below -->
                 <exclude>ci/upstream.lock</exclude>
                 <exclude>ci/policy.properties</exclude>
+                <exclude>ci/viz.json</exclude>
             </excludes>
         </fileSet>
         <fileSet filtered="true" packaged="false">
@@ -66,6 +67,7 @@
             <includes>
                 <include>ci/upstream.lock</include>
                 <include>ci/policy.properties</include>
+                <include>ci/viz.json</include>
             </includes>
         </fileSet>
         <fileSet filtered="true" packaged="true">
