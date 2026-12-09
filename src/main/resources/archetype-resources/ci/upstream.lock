@@ -1,7 +1,8 @@
-# Pinned upstreams for the generated repository.
-# gufo-coverage and gufo-harness are Maven-installed by CI; every other pin is
-# bridged as a sibling checkout. Refs are tags or SHAs; never branches.
-# Bumped only via cascade PRs (dep-updated).
+# Upstreams for the generated repository.
+# gufo-coverage and gufo-harness are Maven-installed by CI; every other ref is
+# bridged as a sibling checkout. Each ref is that repository's default branch.
+# The gate fetches the branch and checks out its tip. A full SHA is an explicit
+# freeze, and that line says why.
 gufo-coverage=${coverageRef}
 gufo-harness=${harnessRef}
 gufo-markup=${markupRef}
