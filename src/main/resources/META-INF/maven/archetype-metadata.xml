@@ -20,16 +20,17 @@
              No default: choose one at generation time. Drives ci/policy.properties
              and the generated repository's PDF guard. -->
         <requiredProperty key="copyrightPolicy"/>
-        <!-- Git refs pinned in the generated ci/upstream.lock (tags or SHAs;
-             never branches). -->
+        <!-- Git ref written into the generated ci/upstream.lock.
+             The default is the upstream repository's default branch.
+             A full SHA is an explicit freeze. -->
         <requiredProperty key="coverageRef">
-            <defaultValue>19796f63140573fccad9bebe2a8a2bc4ac0a22b3</defaultValue>
+            <defaultValue>main</defaultValue>
         </requiredProperty>
         <requiredProperty key="harnessRef">
-            <defaultValue>62538d9d680056325ca91d5be71dd191c5b1e3d9</defaultValue>
+            <defaultValue>main</defaultValue>
         </requiredProperty>
         <requiredProperty key="markupRef">
-            <defaultValue>424a418244af04f5bcc0f4f54560c5c493710d12</defaultValue>
+            <defaultValue>main</defaultValue>
         </requiredProperty>
     </requiredProperties>
 
