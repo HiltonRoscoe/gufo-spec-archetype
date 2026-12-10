@@ -3,6 +3,6 @@
 # bridged as a sibling checkout (the generated repository gates against it).
 # Each ref is that repository's default branch. The gate fetches the branch
 # and checks out its tip. A full SHA is an explicit freeze, and that line says why.
-gufo-coverage=main
+gufo-coverage=4a38808bfa22adccceed4fd3e99180a8426687f0
 gufo-harness=main
 gufo-markup=main
