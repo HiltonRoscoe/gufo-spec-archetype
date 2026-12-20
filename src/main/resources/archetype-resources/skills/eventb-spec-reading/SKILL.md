@@ -91,7 +91,7 @@ Two passages are the same sentence when all five of these match:
 
 The clause number is not one of the five. One clause may contain multiple sentences; multiple clauses may restate one sentence.
 
-An existing `ebcov:EventBCoverage` row under `eventb/` matches when its prefix names the same event, carrier, class, and claim (or, for legacy rows without prefix, matching subject + whitespace-normalized guards/actions). Point at that row and repeat `ebcov:clauseNumber` if absent rather than creating a duplicate row or machine. If multiple rows match, record `recorded` listing the matching row IRIs.
+An existing `ebcov:EventBCoverage` row under `eventb/` matches when its prefix names the same event, carrier, class, and claim. A legacy formalized row without a prefix matches by subject and whitespace-normalized guards/actions. A legacy refused row without a prefix matches only when its clause number and subject match, its status is the one this passage would receive, and exactly one such row exists. Point at that row and repeat `ebcov:clauseNumber` if absent rather than creating a duplicate row or machine. If multiple rows match, record `recorded` listing the matching row IRIs.
 
 Every new rationale starts with:
 `event: <EventType IRI or none>; carrier: <IRI or none>; class: <table class>; claim: <claim>.`
