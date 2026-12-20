@@ -33,7 +33,9 @@ ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class
 tests are under src/test/java
+skills/ontologize-spec/
 skills/ontology-inconsistency-triage/
+skills/eventb-spec-reading/
 ci/gate.ps1
 ```
 
