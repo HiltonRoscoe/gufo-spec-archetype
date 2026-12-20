@@ -5,4 +5,4 @@
 # and checks out its tip. A full SHA is an explicit freeze, and that line says why.
 gufo-coverage=main
 gufo-harness=main
-gufo-markup=main
+gufo-markup=96473bea6048a128ae28d9d6370de0097c5b002b
