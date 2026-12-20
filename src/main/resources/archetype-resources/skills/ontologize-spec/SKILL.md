@@ -116,7 +116,7 @@ Every endurant class must declare its asserted particular (`rdfs:subClassOf`) AN
 2. For every incorporated document, and for every construct that also exists in an ontology already in the family, run the reference procedure below and write the chosen row in the clause map and module comment before the first axiom.
 3. Definitions in committed Turtle are original wording. Record clause numbers and token names. Do not commit verbatim specification text.
 
-`rdfs:subClassOf` means every axiom of the parent is true of the child AND both share the same principle of identity. Use it only when that is actually the case. Pointing at another spec is not a reason to subclass. One spec usually needs several rows. Neither spec ontology depends on the other unless the row is an import.
+`rdfs:subClassOf` means every instance of the child is an instance of the parent and satisfies the parent's class constraints. For sortal-to-sortal narrowing, both must also share the same principle of identity; a non-sortal parent need not provide one. Use subclassing only when these conditions hold. Pointing at another spec is not a reason to subclass. One spec usually needs several rows. Neither spec ontology depends on the other unless the row is an import.
 
 ## Reference procedure
 
