@@ -26,7 +26,7 @@ gUFO 1.0.0 provides structural endurants, types, events, and situations, while E
 | Event-B construct | UFO-B / gUFO 1.0.0 counterpart |
 |---|---|
 | **Event** (abstract / concrete) | `gufo:EventType` (refinement corresponds to `gufo:EventType` specialization or `gufo:isEventProperPartOf` decomposition) |
-| **Carrier set** (`ebcov:subject`) | `gufo:Endurant` / `gufo:Object` participating in the event (`gufo:participatedIn`) |
+| **Carrier set** (`ebcov:subject`) | The class of the modeled entities. Event participants linked via `gufo:participatedIn` must be `gufo:Object`s; other endurant carriers, such as qualities or relators, are not participants via that property |
 | **Guard** (enabling condition) | `gufo:SituationType` (`gufo:contributedToTrigger`) |
 | **Action** (after-state) | `gufo:SituationType` (`gufo:broughtAbout`), `gufo:wasCreatedIn` / `gufo:wasTerminatedIn`, or a transition across a `gufo:Phase` partition |
 
